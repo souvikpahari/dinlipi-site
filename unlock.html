@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlock Dinlipi backup</title>
+<style>
+  :root { --bg:#F7F2E7; --ink:#2E2B25; --accent:#4A5D43; --muted:#8A8577; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:48px 20px; }
+  h1 { color:var(--accent); margin-bottom:0; }
+  h2 { font-size:1.15rem; margin-top:2rem; }
+  .muted { color:var(--muted); }
+  a { color:var(--accent); }
+  .btn { display:inline-block; background:var(--accent); color:#fff; padding:14px 22px; border-radius:12px; text-decoration:none; font-weight:600; }
+  code { word-break:break-all; font-size:.8rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Unlock Dinlipi backup</h1>
+  <p id="msg" class="muted">Open this page on the phone where Dinlipi is installed.</p>
+  <p><a id="open" class="btn" href="#">Open Dinlipi and unlock</a></p>
+  <p class="muted">If nothing happens, open Dinlipi → Settings → Unlock backup and paste this code:</p>
+  <p><code id="code"></code></p>
+  <script>
+    // The code is in the #fragment, so it is never sent to any server.
+    var code = location.hash.slice(1);
+    if (code) {
+      document.getElementById('open').href = 'dinlipi://unlock?key=' + code;
+      document.getElementById('code').textContent = code;
+      document.getElementById('msg').textContent = 'Tap the button to unlock backup in Dinlipi.';
+    } else {
+      document.getElementById('open').style.display = 'none';
+      document.getElementById('msg').textContent = 'This link has no code. Use the full link you were sent.';
+    }
+  </script>
+
+</main>
+</body>
+</html>
